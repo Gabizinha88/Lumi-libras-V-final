@@ -1,12 +1,17 @@
 rules_version = '2';
+
+// Regras de segurança do Cloud Firestore do Lumi Libras.
+// Modelo: uma coleção "users", com um documento por usuário (ID = UID do Firebase Authentication).
 service cloud.firestore {
   match /databases/{database}/documents {
-    // 1. Global Default-Deny Catch-All Safety Net
+
+    // 1. Negação padrão: qualquer caminho não listado abaixo é bloqueado.
     match /{document=**} {
       allow read, write: if false;
     }
 
-    // Helper functions
+    // ---------- Funções auxiliares ----------
+
     function isSignedIn() {
       return request.auth != null;
     }
@@ -27,39 +32,81 @@ service cloud.firestore {
       return resource.data;
     }
 
-    function isValidUserProfile(data) {
-      return data.keys().hasAll(['id', 'name', 'email', 'stats', 'completedTrailNodes'])
-        && data.id is string && data.id.size() <= 128
-        && data.name is string && data.name.size() <= 100
-        && data.email is string && data.email.size() <= 150
-        && data.stats is map
-        && data.completedTrailNodes is list && data.completedTrailNodes.size() <= 50;
+    // Lista de IDs (strings) com tamanho máximo.
+    function isStringList(lista, max) {
+      return lista is list && lista.size() <= max;
     }
 
-    // Connection testing doc
+    // Estatísticas do jogador (map embutido "stats").
+    function isValidStats(s) {
+      return s is map
+        && s.keys().hasAll(['stars', 'streakDays', 'xp', 'level', 'levelTitle',
+                            'todayCompleted', 'soundEnabled', 'highContrast', 'darkMode', 'fontSize'])
+        && s.keys().hasOnly(['stars', 'streakDays', 'xp', 'level', 'levelTitle',
+                             'todayCompleted', 'soundEnabled', 'highContrast', 'darkMode', 'fontSize',
+                             'lastHighFiveDate', 'weeklyTrainedDates', 'colorblindMode'])
+        && s.stars is number && s.stars >= 0 && s.stars <= 1000000
+        && s.xp is number && s.xp >= 0 && s.xp <= 10000000
+        && s.level is number && s.level >= 1 && s.level <= 100000
+        && s.streakDays is number && s.streakDays >= 0 && s.streakDays <= 100000
+        && s.levelTitle is string && s.levelTitle.size() <= 60
+        && s.todayCompleted is bool
+        && s.soundEnabled is bool
+        && s.highContrast is bool
+        && s.darkMode is bool
+        && s.fontSize in ['normal', 'large']
+        && (!('lastHighFiveDate' in s) || (s.lastHighFiveDate is string && s.lastHighFiveDate.size() <= 10))
+        && (!('weeklyTrainedDates' in s) || isStringList(s.weeklyTrainedDates, 31))
+        && (!('colorblindMode' in s) || s.colorblindMode is bool);
+    }
+
+    // Documento completo do usuário (entidade Usuario).
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll(['id', 'name', 'email', 'avatar', 'createdAt', 'lastActiveDate',
+                                 'stats', 'completedTrailNodes', 'seenAlphabetLetters', 'practicedWords',
+                                 'unlockedStickers', 'memoryGameWins'])
+        && data.keys().hasOnly(['id', 'name', 'email', 'avatar', 'createdAt', 'lastActiveDate',
+                                'stats', 'completedTrailNodes', 'seenAlphabetLetters', 'practicedWords',
+                                'unlockedStickers', 'memoryGameWins'])
+        && data.id == userId
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
+        && data.email is string && data.email.size() <= 150
+        // O e-mail gravado precisa ser o mesmo da conta autenticada.
+        && data.email == request.auth.token.get('email', data.email)
+        && data.avatar is string && data.avatar.size() <= 20
+        && data.createdAt is string && data.createdAt.size() <= 40
+        && data.lastActiveDate is string && data.lastActiveDate.size() <= 10
+        && isValidStats(data.stats)
+        && isStringList(data.completedTrailNodes, 50)
+        && isStringList(data.seenAlphabetLetters, 30)
+        && isStringList(data.practicedWords, 100)
+        && isStringList(data.unlockedStickers, 50)
+        && data.memoryGameWins is number && data.memoryGameWins >= 0 && data.memoryGameWins <= 1000000;
+    }
+
+    // ---------- Documento usado pelo teste de conexão do app ----------
     match /test/connection {
       allow read: if true;
     }
 
-    // 2. Private User Profile Collection
+    // ---------- 2. Coleção privada de perfis ----------
     match /users/{userId} {
-      // Leitura permitida apenas para o dono do perfil
+      // Leitura apenas do próprio perfil; listagem de usuários é proibida.
       allow get: if isOwner(userId) && isValidId(userId);
-      allow list: if false; // Proíbe enumeração de usuários
+      allow list: if false;
 
-      // Criação de perfil
+      // Criação do perfil no primeiro acesso.
       allow create: if isOwner(userId)
         && isValidId(userId)
-        && incoming().id == userId
-        && isValidUserProfile(incoming());
+        && isValidUserProfile(incoming(), userId);
 
-      // Atualização de progresso
+      // Atualização do progresso: o ID e a data de criação não podem mudar.
       allow update: if isOwner(userId)
         && isValidId(userId)
-        && incoming().id == existing().id
-        && isValidUserProfile(incoming());
+        && isValidUserProfile(incoming(), userId)
+        && (!('createdAt' in existing()) || incoming().createdAt == existing().createdAt);
 
-      // Exclusão de perfil
+      // Exclusão do próprio perfil (direito do titular, LGPD).
       allow delete: if isOwner(userId) && isValidId(userId);
     }
   }

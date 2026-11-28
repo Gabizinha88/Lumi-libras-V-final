@@ -62,7 +62,6 @@ function extrairProgressoDoUsuario(user: UserAccount | null): UserProgressState 
       completedTrailNodes: [],
       seenAlphabetLetters: ['A'],
       practicedWords: [],
-      unlockedAchievements: [],
       unlockedStickers: [],
       memoryGameWins: 0
     };
@@ -73,7 +72,6 @@ function extrairProgressoDoUsuario(user: UserAccount | null): UserProgressState 
     completedTrailNodes: user.completedTrailNodes || [],
     seenAlphabetLetters: user.seenAlphabetLetters || ['A'],
     practicedWords: user.practicedWords || [],
-    unlockedAchievements: user.unlockedAchievements || [],
     unlockedStickers: user.unlockedStickers || [],
     memoryGameWins: user.memoryGameWins || 0
   };
@@ -108,7 +106,7 @@ export default function App() {
     mediaCredits: false
   });
 
-  const { stats, completedTrailNodes, seenAlphabetLetters, practicedWords, unlockedAchievements, unlockedStickers, memoryGameWins } = progress;
+  const { stats, completedTrailNodes, seenAlphabetLetters, practicedWords, unlockedStickers, memoryGameWins } = progress;
 
   const abrirModal = (nome: keyof Omit<ModalState, 'authInitialTab'>, aberto = true) => {
     setModals((prev) => ({ ...prev, [nome]: aberto }));
@@ -388,7 +386,6 @@ export default function App() {
             <AchievementsScreen
               stats={stats}
               completedTrailNodes={completedTrailNodes}
-              unlockedAchievements={unlockedAchievements}
               unlockedStickers={unlockedStickers}
               memoryGameWins={memoryGameWins}
               onUnlockSticker={handleUnlockSticker}

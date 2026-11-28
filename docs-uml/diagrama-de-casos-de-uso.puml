@@ -1,0 +1,78 @@
+@startuml
+title Diagrama de Casos de Uso - Lumi Libras
+left to right direction
+skinparam packageStyle rectangle
+
+actor "//Aprendiz//" as Aprendiz
+actor "Visitante" as Visitante
+actor "Usuário Cadastrado" as Cadastrado
+actor "Firebase\n(Authentication e Firestore)" as Firebase
+
+' Generalização de atores (Aprendiz é abstrato)
+Visitante --|> Aprendiz
+Cadastrado --|> Aprendiz
+
+rectangle "Sistema Lumi Libras" {
+  usecase "Cadastrar usuário" as UC01
+  usecase "Autenticar usuário\n(e-mail/senha ou Google)" as UC02
+  usecase "Encerrar sessão" as UC03
+
+  usecase "Executar etapa da trilha" as UC04
+  usecase "Validar resposta do desafio" as UC05
+  usecase "Exibir alfabeto manual" as UC06
+  usecase "Exibir sinais do cotidiano" as UC07
+  usecase "Registrar sinal praticado" as UC08
+  usecase "Executar jogo da memória" as UC09
+  usecase "Conceder recompensa diária" as UC10
+  usecase "Exibir conquistas e figurinhas" as UC11
+  usecase "Exibir perfil" as UC12
+  usecase "Alterar configurações\nde acessibilidade" as UC13
+  usecase "Exibir fontes e curiosidades" as UC14
+
+  usecase "Atualizar progresso do usuário" as UC15
+  usecase "Sincronizar progresso\nno Firestore" as UC16
+}
+
+' Associações (linha simples, sem seta)
+Aprendiz -- UC04
+Aprendiz -- UC06
+Aprendiz -- UC07
+Aprendiz -- UC09
+Aprendiz -- UC10
+Aprendiz -- UC11
+Aprendiz -- UC12
+Aprendiz -- UC13
+Aprendiz -- UC14
+Visitante -- UC01
+Visitante -- UC02
+Cadastrado -- UC03
+
+' <<include>>: comportamento obrigatório (seta da base para o incluído)
+UC04 .> UC05 : <<include>>
+UC04 .> UC15 : <<include>>
+UC06 .> UC15 : <<include>>
+UC09 .> UC15 : <<include>>
+UC10 .> UC15 : <<include>>
+UC08 .> UC15 : <<include>>
+UC13 .> UC15 : <<include>>
+
+' <<extend>>: comportamento opcional (seta do que estende para a base)
+UC08 .> UC07 : <<extend>>
+UC16 .> UC15 : <<extend>>
+
+note right of UC16
+  Condição de extensão:
+  [usuário autenticado no Firebase]
+end note
+
+note bottom of UC08
+  Condição de extensão:
+  [aprendiz marca o sinal como praticado]
+end note
+
+' Ator secundário (sistema externo)
+UC01 -- Firebase
+UC02 -- Firebase
+UC03 -- Firebase
+UC16 -- Firebase
+@enduml

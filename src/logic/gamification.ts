@@ -11,7 +11,6 @@ export interface UserProgressState {
   completedTrailNodes: string[];
   seenAlphabetLetters: string[];
   practicedWords: string[];
-  unlockedAchievements: string[];
   unlockedStickers: string[];
   memoryGameWins: number;
 }
@@ -46,7 +45,10 @@ export const DEFAULT_USER_STATS: UserStats = {
  */
 function registrarDataTreinada(datasExistentes: string[] | undefined, dataHoje: string): string[] {
   const lista = datasExistentes || [];
-  return lista.includes(dataHoje) ? lista : [...lista, dataHoje];
+  const atualizada = lista.includes(dataHoje) ? lista : [...lista, dataHoje];
+  // Por quê: a tela só usa a semana atual; manter apenas as 14 datas mais recentes
+  // impede que o array cresça sem limite no documento do Firestore.
+  return atualizada.slice(-14);
 }
 
 /**
@@ -190,16 +192,17 @@ export function estaEtapaLiberada(
 
 /**
  * Avalia quais conquistas estão desbloqueadas com base no progresso atual do aluno.
+ * Por quê: as conquistas são DERIVADAS do progresso (etapas, sequência e vitórias),
+ * por isso não são gravadas no Firestore; são recalculadas sempre que a tela é aberta.
  */
 export function avaliarConquistas(
   conquistasBase: Achievement[],
-  conquistasDesbloqueadas: string[],
   etapasConcluidas: string[],
   stats: UserStats,
   memoryGameWins: number = 0
 ): Achievement[] {
   return conquistasBase.map((item) => {
-    let isUnlocked = conquistasDesbloqueadas.includes(item.id);
+    let isUnlocked = false;
 
     if (item.id === 'first-sign') {
       isUnlocked = isUnlocked || etapasConcluidas.length > 0;

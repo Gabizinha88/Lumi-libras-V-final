@@ -20,7 +20,7 @@ import {
   setDoc, 
   getDocFromServer
 } from 'firebase/firestore';
-import firebaseConfig from '../../firebase-applet-config.json';
+import firebaseConfig from '../../firebase-config.json';
 import { UserAccount, createInitialUserProgress } from '../utils/auth';
 
 // Initialize Firebase App
@@ -113,10 +113,11 @@ export async function saveUserToFirestore(user: UserAccount): Promise<void> {
       completedTrailNodes: user.completedTrailNodes || [],
       seenAlphabetLetters: user.seenAlphabetLetters || [],
       practicedWords: user.practicedWords || [],
-      unlockedAchievements: user.unlockedAchievements || [],
       unlockedStickers: user.unlockedStickers || [],
       memoryGameWins: user.memoryGameWins || 0
-    }, { merge: true });
+    });
+    // Por quê: sem { merge: true } o documento é regravado por inteiro, então campos antigos
+    // (como o extinto 'role') são removidos e o documento sempre segue o esquema validado no firestore.rules.
   } catch (err) {
     handleFirestoreError(err, OperationType.WRITE, path);
   }
@@ -161,7 +162,6 @@ export async function loadUserFromFirestore(userId: string): Promise<UserAccount
       completedTrailNodes: data.completedTrailNodes || [],
       seenAlphabetLetters: data.seenAlphabetLetters || [],
       practicedWords: data.practicedWords || [],
-      unlockedAchievements: data.unlockedAchievements || [],
       unlockedStickers: data.unlockedStickers || [],
       memoryGameWins: data.memoryGameWins || 0
     };

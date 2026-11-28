@@ -14,7 +14,6 @@ import { playSound } from '../../utils/sound';
 interface AchievementsScreenProps {
   stats: UserStats;
   completedTrailNodes?: string[];
-  unlockedAchievements?: string[];
   unlockedStickers?: string[];
   memoryGameWins?: number;
   onUnlockSticker?: (stickerId: string) => void;
@@ -23,7 +22,6 @@ interface AchievementsScreenProps {
 export const AchievementsScreen: React.FC<AchievementsScreenProps> = ({
   stats,
   completedTrailNodes = [],
-  unlockedAchievements = ['first-sign'],
   unlockedStickers = ['lumi-star', 'lumi-wave'],
   memoryGameWins = 0,
   onUnlockSticker
@@ -54,7 +52,6 @@ export const AchievementsScreen: React.FC<AchievementsScreenProps> = ({
   // Avalia quais conquistas estão liberadas a partir da regra central em src/logic/gamification.ts
   const evaluatedAchievements = avaliarConquistas(
     ACHIEVEMENTS_DATA,
-    unlockedAchievements,
     completedTrailNodes,
     stats,
     memoryGameWins

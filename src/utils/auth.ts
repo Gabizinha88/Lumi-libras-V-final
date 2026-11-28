@@ -16,7 +16,6 @@ export interface UserAccount {
   completedTrailNodes: string[];
   seenAlphabetLetters?: string[];
   practicedWords?: string[];
-  unlockedAchievements: string[];
   unlockedStickers: string[];
   memoryGameWins: number;
   lastActiveDate: string;
@@ -55,7 +54,6 @@ export const createInitialUserProgress = (
     completedTrailNodes: [], // Início limpo: NENHUMA fase concluída previamente! Apenas a Fase 1 está aberta para jogar.
     seenAlphabetLetters: ['A'], // Letra A explorada inicialmente
     practicedWords: [], // Nenhum sinal praticado inicialmente
-    unlockedAchievements: [],
     unlockedStickers: [],
     memoryGameWins: 0,
     lastActiveDate: getTodayDateString()
