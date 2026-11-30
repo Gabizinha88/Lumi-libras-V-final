@@ -1,78 +1,67 @@
 @startuml
-title Diagrama de Casos de Uso - Lumi Libras
+title Diagrama de Casos de Uso - Sistema Lumi Libras
 left to right direction
 skinparam packageStyle rectangle
+skinparam shadowing false
 
 actor "//Aprendiz//" as Aprendiz
 actor "Visitante" as Visitante
-actor "Usuário Cadastrado" as Cadastrado
-actor "Firebase\n(Authentication e Firestore)" as Firebase
+actor "Usuário cadastrado" as Cadastrado
+actor "Google" as Google
 
-' Generalização de atores (Aprendiz é abstrato)
 Visitante --|> Aprendiz
 Cadastrado --|> Aprendiz
 
 rectangle "Sistema Lumi Libras" {
-  usecase "Cadastrar usuário" as UC01
-  usecase "Autenticar usuário\n(e-mail/senha ou Google)" as UC02
-  usecase "Encerrar sessão" as UC03
-
-  usecase "Executar etapa da trilha" as UC04
-  usecase "Validar resposta do desafio" as UC05
-  usecase "Exibir alfabeto manual" as UC06
-  usecase "Exibir sinais do cotidiano" as UC07
-  usecase "Registrar sinal praticado" as UC08
-  usecase "Executar jogo da memória" as UC09
-  usecase "Conceder recompensa diária" as UC10
-  usecase "Exibir conquistas e figurinhas" as UC11
-  usecase "Exibir perfil" as UC12
-  usecase "Alterar configurações\nde acessibilidade" as UC13
-  usecase "Exibir fontes e curiosidades" as UC14
-
-  usecase "Atualizar progresso do usuário" as UC15
-  usecase "Sincronizar progresso\nno Firestore" as UC16
+  usecase "UC01 – Cadastrar usuário" as UC01
+  usecase "UC02 – Autenticar usuário" as UC02
+  usecase "UC03 – Exibir etapa da trilha" as UC03
+  usecase "UC04 – Validar resposta do quiz" as UC04
+  usecase "UC05 – Gerar partida do jogo\nda memória" as UC05
+  usecase "UC06 – Salvar progresso\nna nuvem" as UC06
+  usecase "UC07 – Consultar alfabeto manual" as UC07
+  usecase "UC08 – Consultar sinais do dia a dia" as UC08
+  usecase "UC09 – Alterar configurações\nde acessibilidade" as UC09
+  usecase "UC10 – Exibir conquistas e estrelas" as UC10
+  usecase "UC11 – Gerar recompensa diária" as UC11
+  usecase "UC12 – Exibir fontes e curiosidades" as UC12
+  usecase "UC13 – Consultar perfil do usuário" as UC13
+  usecase "UC14 – Encerrar sessão do usuário" as UC14
 }
 
-' Associações (linha simples, sem seta)
-Aprendiz -- UC04
-Aprendiz -- UC06
+' Associações sem seta (UML 2.0+)
+Visitante -- UC01
+Visitante -- UC02
+
+Aprendiz -- UC03
+Aprendiz -- UC05
 Aprendiz -- UC07
+Aprendiz -- UC08
 Aprendiz -- UC09
 Aprendiz -- UC10
 Aprendiz -- UC11
 Aprendiz -- UC12
 Aprendiz -- UC13
-Aprendiz -- UC14
-Visitante -- UC01
-Visitante -- UC02
-Cadastrado -- UC03
 
-' <<include>>: comportamento obrigatório (seta da base para o incluído)
-UC04 .> UC05 : <<include>>
-UC04 .> UC15 : <<include>>
-UC06 .> UC15 : <<include>>
-UC09 .> UC15 : <<include>>
-UC10 .> UC15 : <<include>>
-UC08 .> UC15 : <<include>>
-UC13 .> UC15 : <<include>>
+Cadastrado -- UC14
 
-' <<extend>>: comportamento opcional (seta do que estende para a base)
-UC08 .> UC07 : <<extend>>
-UC16 .> UC15 : <<extend>>
+' Provedor externo de identidade OAuth
+UC02 -- Google
 
-note right of UC16
+' Inclusão obrigatória
+UC03 .> UC04 : <<include>>
+
+' Extensão condicional (somente quando autenticado no Firebase)
+UC06 .> UC03 : <<extend>>
+UC06 .> UC05 : <<extend>>
+UC06 .> UC07 : <<extend>>
+UC06 .> UC08 : <<extend>>
+UC06 .> UC09 : <<extend>>
+UC06 .> UC10 : <<extend>>
+UC06 .> UC11 : <<extend>>
+
+note bottom of UC06
   Condição de extensão:
   [usuário autenticado no Firebase]
 end note
-
-note bottom of UC08
-  Condição de extensão:
-  [aprendiz marca o sinal como praticado]
-end note
-
-' Ator secundário (sistema externo)
-UC01 -- Firebase
-UC02 -- Firebase
-UC03 -- Firebase
-UC16 -- Firebase
 @enduml

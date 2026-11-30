@@ -108,7 +108,7 @@ export const TrailScreen: React.FC<TrailScreenProps> = ({
     onCompleteStage(stage.id, stage.rewardStars, stage.rewardXp);
   };
 
-  const handleSelectOption = (optionId: string, isCorrect: boolean) => {
+  const validarResposta = (optionId: string, isCorrect: boolean) => {
     if (answerState === 'correct') return;
 
     setSelectedOptionId(optionId);
@@ -209,7 +209,7 @@ export const TrailScreen: React.FC<TrailScreenProps> = ({
         answerState={answerState}
         soundEnabled={soundEnabled}
         onReturnToObserve={() => setStageViewMode('observe')}
-        onSelectOption={handleSelectOption}
+        onSelectOption={validarResposta}
         celebrationModal={celebrationModal}
       />
     );

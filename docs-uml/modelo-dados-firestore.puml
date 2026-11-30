@@ -1,0 +1,63 @@
+@startuml
+title Modelo de Dados no Cloud Firestore - Lumi Libras
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam roundcorner 12
+
+package "Firebase Authentication" as AuthPkg #EFF6FF {
+  object "Conta Autenticada" as AuthUser #DBEAFE {
+    uid = "<UID do usuário>"
+    email = "usuario@exemplo.com"
+    provedores = "password | google.com"
+    --
+    * Guarda senha criptografada
+      e gera o UID do documento
+  }
+}
+
+database "Cloud Firestore\n(ai-studio-lumilibras-...)" as DB #FFFBEB {
+
+  folder "users (Collection)" as ColUsers #EDE9FE {
+    map "{uid} (Document)" as DocUser #F8FAFC {
+      id => string (igual ao UID do Auth, ex.: "<UID do usuário>")
+      name => string (até 100 chars, ex.: "Usuário Teste")
+      email => string (até 150 chars, ex.: "usuario@exemplo.com")
+      avatar => string (emoji estrela)
+      createdAt => string (ISO 8601, imutável)
+      lastActiveDate => string (AAAA-MM-DD)
+      memoryGameWins => number (int >= 0)
+      completedTrailNodes => array<string> (ref. EtapaDaTrilha - conclui)
+      seenAlphabetLetters => array<string> (ref. LetraDoAlfabeto - visualiza)
+      practicedWords => array<string> (ref. Sinal - pratica)
+      unlockedStickers => array<string> (ref. Figurinha - coleciona)
+    }
+
+    map "stats (Map embutido em users/{uid})" as MapStats #F5F3FF {
+      stars => number (>= 0)
+      xp => number (>= 0)
+      level => number (>= 1)
+      levelTitle => string
+      streakDays => number (>= 0)
+      todayCompleted => boolean
+      soundEnabled => boolean
+      highContrast => boolean
+      darkMode => boolean
+      fontSize => "normal" | "large"
+      lastHighFiveDate? => string (AAAA-MM-DD, opcional)
+      weeklyTrainedDates? => array<string> (opcional)
+    }
+  }
+}
+
+AuthUser ..> DocUser : "gera UID == id"
+DocUser *--> MapStats : "campo map 'stats'"
+
+note bottom of ColUsers
+  • Coleção única 'users', sem subcoleções (1 documento por conta).
+  • Etapas, letras, sinais, conquistas e figurinhas ficam no código da aplicação;
+    o documento guarda apenas os seus identificadores em listas (arrays).
+  • Conquistas (/desbloqueia) são derivadas por avaliarConquistas() (sem campo no banco).
+  • Regras firestore.rules: allow list: if false; leitura/escrita restrita ao titular (uid).
+end note
+@enduml

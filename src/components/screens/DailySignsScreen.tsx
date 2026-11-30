@@ -68,7 +68,7 @@ export const DailySignsScreen: React.FC<DailySignsScreenProps> = ({
     }
   };
 
-  const handleReplay = () => {
+  const reproduzirVideo = () => {
     playSound.pop(stats.soundEnabled);
     if (videoRef.current) {
       videoRef.current.currentTime = 0;
@@ -76,7 +76,7 @@ export const DailySignsScreen: React.FC<DailySignsScreenProps> = ({
     }
   };
 
-  const handleMarkPractice = () => {
+  const marcarPraticado = () => {
     if (!activeWord || practicedWords.includes(activeWord.id)) return;
 
     const nextPracticed = [...practicedWords, activeWord.id];
@@ -272,7 +272,7 @@ export const DailySignsScreen: React.FC<DailySignsScreenProps> = ({
             <div className="flex flex-wrap items-center justify-between gap-2.5 py-2 border-y border-slate-100 dark:border-slate-800 my-3">
               <button
                 type="button"
-                onClick={handleReplay}
+                onClick={reproduzirVideo}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
@@ -301,7 +301,7 @@ export const DailySignsScreen: React.FC<DailySignsScreenProps> = ({
 
               <button
                 type="button"
-                onClick={handleMarkPractice}
+                onClick={marcarPraticado}
                 disabled={practicedWords.includes(activeWord.id) || !videoWatched}
                 className={`w-full py-3 px-4 rounded-2xl text-xs sm:text-sm font-black uppercase tracking-wider transition-all flex items-center justify-center gap-2 cursor-pointer shadow-sm ${
                   practicedWords.includes(activeWord.id)

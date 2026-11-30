@@ -5,7 +5,7 @@
  */
 import React, { useEffect, useState } from 'react';
 import { AlertCircle, CheckCircle2, X } from 'lucide-react';
-import { autenticar, cadastrar, signInWithGoogleReal } from '../../services/firebase';
+import { autenticar, autenticarComGoogle, cadastrar } from '../../services/firebase';
 import { saveAccount, UserAccount } from '../../utils/auth';
 import { LoginForm } from './auth/LoginForm';
 import { RegisterForm } from './auth/RegisterForm';
@@ -124,7 +124,7 @@ export const AuthModal: React.FC<AuthModalProps> = ({
     setErrorMessage(null);
     setIsLoadingGoogle(true);
     try {
-      const googleUser = await signInWithGoogleReal();
+      const googleUser = await autenticarComGoogle();
       saveAccount(googleUser);
       concluirAcesso(googleUser, `Conectado com Google: ${googleUser.name}!`, 400);
     } catch (err: unknown) {

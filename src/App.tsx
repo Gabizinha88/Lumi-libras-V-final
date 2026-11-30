@@ -189,7 +189,7 @@ export default function App() {
     setProgress((prev) => concluirEtapa(prev, stageId, starsReward, xpReward));
   };
 
-  const handleUnlockSticker = (stickerId: string) => {
+  const desbloquearFigurinha = (stickerId: string) => {
     setProgress((prev) => {
       if (prev.unlockedStickers.includes(stickerId)) return prev;
       return { ...prev, unlockedStickers: [...prev.unlockedStickers, stickerId] };
@@ -217,11 +217,11 @@ export default function App() {
     setCurrentTab('memory-game');
   };
 
-  const atualizarStats = (atualizador: (s: typeof stats) => typeof stats) => {
+  const atualizarAcessibilidade = (atualizador: (s: typeof stats) => typeof stats) => {
     setProgress((prev) => ({ ...prev, stats: atualizador(prev.stats) }));
   };
 
-  const handleToggleDarkMode = () => atualizarStats((s) => ({ ...s, darkMode: !s.darkMode }));
+  const handleToggleDarkMode = () => atualizarAcessibilidade((s) => ({ ...s, darkMode: !s.darkMode }));
 
   const handleLogout = () => {
     logoutUser();
@@ -270,11 +270,11 @@ export default function App() {
           isOpen={modals.accessibility}
           onClose={() => abrirModal('accessibility', false)}
           stats={stats}
-          onToggleSound={() => atualizarStats((s) => ({ ...s, soundEnabled: !s.soundEnabled }))}
-          onToggleHighContrast={() => atualizarStats((s) => ({ ...s, highContrast: !s.highContrast }))}
+          onToggleSound={() => atualizarAcessibilidade((s) => ({ ...s, soundEnabled: !s.soundEnabled }))}
+          onToggleHighContrast={() => atualizarAcessibilidade((s) => ({ ...s, highContrast: !s.highContrast }))}
           onToggleDarkMode={handleToggleDarkMode}
           onToggleFontSize={() =>
-            atualizarStats((s) => ({ ...s, fontSize: s.fontSize === 'normal' ? 'large' : 'normal' }))
+            atualizarAcessibilidade((s) => ({ ...s, fontSize: s.fontSize === 'normal' ? 'large' : 'normal' }))
           }
         />
       </div>
@@ -309,7 +309,7 @@ export default function App() {
             name: currentUser.name,
             avatar: currentUser.avatar
           }}
-          onToggleSound={() => atualizarStats((s) => ({ ...s, soundEnabled: !s.soundEnabled }))}
+          onToggleSound={() => atualizarAcessibilidade((s) => ({ ...s, soundEnabled: !s.soundEnabled }))}
           onToggleDarkMode={handleToggleDarkMode}
           onOpenAccessibility={() => abrirModal('accessibility')}
           onOpenProfile={() => abrirModal('profile')}
@@ -388,7 +388,7 @@ export default function App() {
               completedTrailNodes={completedTrailNodes}
               unlockedStickers={unlockedStickers}
               memoryGameWins={memoryGameWins}
-              onUnlockSticker={handleUnlockSticker}
+              onUnlockSticker={desbloquearFigurinha}
             />
           )}
 
@@ -425,11 +425,11 @@ export default function App() {
         isOpen={modals.accessibility}
         onClose={() => abrirModal('accessibility', false)}
         stats={stats}
-        onToggleSound={() => atualizarStats((s) => ({ ...s, soundEnabled: !s.soundEnabled }))}
-        onToggleHighContrast={() => atualizarStats((s) => ({ ...s, highContrast: !s.highContrast }))}
+        onToggleSound={() => atualizarAcessibilidade((s) => ({ ...s, soundEnabled: !s.soundEnabled }))}
+        onToggleHighContrast={() => atualizarAcessibilidade((s) => ({ ...s, highContrast: !s.highContrast }))}
         onToggleDarkMode={handleToggleDarkMode}
         onToggleFontSize={() =>
-          atualizarStats((s) => ({ ...s, fontSize: s.fontSize === 'normal' ? 'large' : 'normal' }))
+          atualizarAcessibilidade((s) => ({ ...s, fontSize: s.fontSize === 'normal' ? 'large' : 'normal' }))
         }
       />
 

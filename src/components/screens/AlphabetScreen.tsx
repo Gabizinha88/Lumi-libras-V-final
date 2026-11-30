@@ -38,7 +38,7 @@ export const AlphabetScreen: React.FC<AlphabetScreenProps> = ({
   const currentItem: AlphabetItem =
     RECOVERED_ALPHABET_DATA[currentIndex >= 0 ? currentIndex : 0];
 
-  const handleSelectLetter = (letter: string) => {
+  const selecionarLetra = (letter: string) => {
     playSound.pop(stats.soundEnabled);
     setSelectedLetter(letter);
 
@@ -54,12 +54,12 @@ export const AlphabetScreen: React.FC<AlphabetScreenProps> = ({
 
   const handlePrevious = () => {
     const prevIndex = (currentIndex - 1 + RECOVERED_ALPHABET_DATA.length) % RECOVERED_ALPHABET_DATA.length;
-    handleSelectLetter(RECOVERED_ALPHABET_DATA[prevIndex].letter);
+    selecionarLetra(RECOVERED_ALPHABET_DATA[prevIndex].letter);
   };
 
   const handleNext = () => {
     const nextIndex = (currentIndex + 1) % RECOVERED_ALPHABET_DATA.length;
-    handleSelectLetter(RECOVERED_ALPHABET_DATA[nextIndex].letter);
+    selecionarLetra(RECOVERED_ALPHABET_DATA[nextIndex].letter);
   };
 
   return (
@@ -100,7 +100,7 @@ export const AlphabetScreen: React.FC<AlphabetScreenProps> = ({
                 <button
                   key={item.letter}
                   type="button"
-                  onClick={() => handleSelectLetter(item.letter)}
+                  onClick={() => selecionarLetra(item.letter)}
                   className={`relative aspect-square rounded-2xl flex flex-col items-center justify-center font-black text-base sm:text-lg transition-all cursor-pointer select-none active:scale-95 ${
                     isSelected
                       ? 'bg-[#2952E3] text-white shadow-md ring-4 ring-blue-300/40 dark:ring-blue-600/40'

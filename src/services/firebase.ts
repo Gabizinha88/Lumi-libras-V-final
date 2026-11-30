@@ -254,4 +254,5 @@ export const salvarProgresso = saveUserToFirestore;
 export const carregarProgresso = loadUserFromFirestore;
 export const cadastrar = registerWithFirebaseEmail;
 export const autenticar = loginWithFirebaseEmail;
+export const autenticarComGoogle = signInWithGoogleReal;
 export const encerrarSessao = signOutFirebase;

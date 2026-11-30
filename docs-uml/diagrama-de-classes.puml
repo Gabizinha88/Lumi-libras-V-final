@@ -1,167 +1,113 @@
 @startuml
 title Diagrama de Classes - Lumi Libras
 skinparam classAttributeIconSize 0
-skinparam packageStyle rectangle
-hide empty members
+skinparam shadowing false
+skinparam roundcorner 10
 
-package "Dados persistidos no Cloud Firestore (coleção users)" {
-
-  class Usuario <<documento>> {
-    + id : String
-    + name : String
-    + email : String
-    + avatar : String
-    + createdAt : String
-    + lastActiveDate : String
-    + completedTrailNodes : String [0..*]
-    + seenAlphabetLetters : String [0..*]
-    + practicedWords : String [0..*]
-    + unlockedStickers : String [0..*]
-    + memoryGameWins : int
-  }
-
-  class EstatisticasUsuario <<map embutido>> {
-    + stars : int
-    + xp : int
-    + level : int
-    + levelTitle : String
-    + streakDays : int
-    + todayCompleted : boolean
-    + soundEnabled : boolean
-    + highContrast : boolean
-    + darkMode : boolean
-    + fontSize : String
-    + lastHighFiveDate : String [0..1]
-    + weeklyTrainedDates : String [0..*]
-  }
+class Usuario {
+  - id : string
+  - name : string
+  - email : string
+  - avatar : string
+  - createdAt : string
+  - lastActiveDate : string
+  - memoryGameWins : number
+  --
+  + cadastrar() : Usuario
+  + autenticar() : Usuario
+  + autenticarComGoogle() : Usuario
+  + carregarProgresso() : Usuario
+  + salvarProgresso() : void
+  + concluirEtapa() : void
+  + registrarVitoriaMemoria() : void
+  + encerrarSessao() : void
 }
 
-package "Conteúdo estático da aplicação (src/data)" {
-
-  class EtapaTrilha {
-    + id : String
-    + stageNumber : int
-    + title : String
-    + subtitle : String
-    + lettersSummary : String
-    + rewardStars : int
-    + rewardXp : int
-  }
-
-  class LetraEtapa {
-    + letter : String
-    + name : String
-    + signImagePath : String
-    + tip : String [0..1]
-  }
-
-  class QuestaoEtapa {
-    + id : String
-    + targetLetter : String
-    + prompt : String
-    + hint : String [0..1]
-  }
-
-  class OpcaoQuestao {
-    + id : String
-    + signImagePath : String
-    + isCorrect : boolean
-  }
-
-  class LetraAlfabeto {
-    + letter : String
-    + example : String
-    + emoji : String
-    + isMotion : boolean
-    + imageSrc : String
-  }
-
-  class CategoriaSinal {
-    + id : String
-    + title : String
-    + emoji : String
-    + color : String
-    + subtitle : String
-    + description : String
-  }
-
-  class SinalCotidiano {
-    + id : String
-    + label : String
-    + emoji : String
-    + context : String
-    + video : String
-    + source : String
-  }
-
-  class Conquista {
-    + id : String
-    + title : String
-    + description : String
-    + icon : String
-    + rewardStars : int
-  }
-
-  class Figurinha {
-    + id : String
-    + name : String
-    + emoji : String
-    + requiredStars : int
-  }
+class Estatisticas {
+  - stars : number
+  - xp : number
+  - level : number
+  - levelTitle : string
+  - streakDays : number
+  - todayCompleted : boolean
+  - soundEnabled : boolean
+  - highContrast : boolean
+  - darkMode : boolean
+  - fontSize : string
+  - lastHighFiveDate : string
+  - weeklyTrainedDates : string[]
+  --
+  + adicionarEstrelas() : Estatisticas
+  + adicionarXP() : Estatisticas
+  + atualizarNivel() : void
+  + atualizarSequenciaDias() : Estatisticas
+  + registrarRecompensaDiaria() : Estatisticas
+  + calcularSemanaTreino() : string[]
+  + atualizarAcessibilidade() : void
 }
 
-package "Serviços" {
-
-  class ServicoFirebase <<service>> {
-    + cadastrar(nome : String, email : String, senha : String) : Usuario
-    + autenticar(email : String, senha : String) : Usuario
-    + autenticarComGoogle() : Usuario
-    + salvarProgresso(usuario : Usuario) : void
-    + carregarProgresso(uid : String) : Usuario [0..1]
-    + encerrarSessao() : void
-  }
-
-  class Gamificacao <<service>> {
-    + adicionarXP(stats : EstatisticasUsuario, xp : int) : EstatisticasUsuario
-    + adicionarEstrelas(stats : EstatisticasUsuario, quantidade : int) : EstatisticasUsuario
-    + atualizarSequenciaDias(stats : EstatisticasUsuario) : EstatisticasUsuario
-    + registrarRecompensaDiaria(stats : EstatisticasUsuario) : EstatisticasUsuario
-    + registrarVitoriaMemoria(usuario : Usuario) : Usuario
-    + concluirEtapa(usuario : Usuario, etapaId : String) : Usuario
-    + estaEtapaLiberada(indice : int, etapas : EtapaTrilha [1..*]) : boolean
-    + avaliarConquistas(conquistas : Conquista [1..*], usuario : Usuario) : Conquista [0..*]
-  }
+class EtapaDaTrilha {
+  - id : string
+  - stageNumber : number
+  - title : string
+  - subtitle : string
+  - lettersSummary : string
+  - rewardStars : number
+  - rewardXp : number
+  --
+  + estaEtapaLiberada() : boolean
+  + validarResposta() : boolean
 }
 
-' Composição: stats só existe dentro do documento do usuário
-Usuario "1" *-- "1" EstatisticasUsuario : stats
+class Conquista {
+  - id : string
+  - title : string
+  - description : string
+  - icon : string
+  - rewardStars : number
+  --
+  + avaliarConquistas() : Conquista[]
+}
 
-' Composições do conteúdo da trilha
-EtapaTrilha "1" *-- "1..*" LetraEtapa : letters
-EtapaTrilha "1" *-- "1..*" QuestaoEtapa : questions
-QuestaoEtapa "1" *-- "2..*" OpcaoQuestao : options
+class Figurinha {
+  - id : string
+  - name : string
+  - emoji : string
+  - requiredStars : number
+  --
+  + desbloquearFigurinha() : void
+}
 
-' Associação simples entre categoria e sinal
-CategoriaSinal "1" -- "1..*" SinalCotidiano : agrupa
+class LetraDoAlfabeto {
+  - letter : string
+  - example : string
+  - emoji : string
+  - isMotion : boolean
+  - imageSrc : string
+  --
+  + selecionarLetra() : void
+}
 
-' Associações navegáveis do usuário para o conteúdo (gravadas como listas de IDs)
-Usuario "0..*" --> "0..*" EtapaTrilha : completedTrailNodes
-Usuario "0..*" --> "0..*" LetraAlfabeto : seenAlphabetLetters
-Usuario "0..*" --> "0..*" SinalCotidiano : practicedWords
-' Associação DERIVADA ("/"): não é gravada no banco, é calculada a partir do progresso
-Usuario "0..*" --> "0..*" Conquista : /conquistasDesbloqueadas
-Usuario "0..*" --> "0..*" Figurinha : unlockedStickers
+class Sinal {
+  - id : string
+  - category : string
+  - label : string
+  - emoji : string
+  - context : string
+  - video : string
+  - source : string
+  --
+  + reproduzirVideo() : void
+  + marcarPraticado() : void
+}
 
-' Dependências (uso) dos serviços
-ServicoFirebase ..> Usuario : <<use>>
-Gamificacao ..> Usuario : <<use>>
-Gamificacao ..> EtapaTrilha : <<use>>
-Gamificacao ..> Conquista : <<use>>
+' Composição 1 para 1 (mapa stats dentro do documento Usuario)
+Usuario "1" *-right- "1" Estatisticas : possui
 
-note bottom of Usuario
-  Caminho no Firestore: users/{uid}
-  (ID do documento = UID do Firebase Authentication)
-  Tipos no Firestore: int = int64; datas gravadas como string
-  (createdAt em ISO 8601; lastActiveDate em AAAA-MM-DD)
-end note
+' Associações conceituais sem setas apontando para baixo
+Usuario "0..*" -- "0..*" EtapaDaTrilha : conclui
+Usuario "0..*" -- "0..*" Conquista : /desbloqueia
+Usuario "0..*" -- "0..*" Figurinha : coleciona
+Usuario "0..*" -- "0..*" LetraDoAlfabeto : visualiza
+Usuario "0..*" -- "0..*" Sinal : pratica
 @enduml
