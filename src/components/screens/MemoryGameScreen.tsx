@@ -38,6 +38,7 @@ export const MemoryGameScreen: React.FC<MemoryGameScreenProps> = ({
     'Vire duas cartas: uma letra e uma mão.'
   );
 
+  // Referência ao temporizador de desvirar cartas diferentes (limpo ao desmontar ou reiniciar partida)
   const flipTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   // Por quê: filtramos apenas letras estáticas (!isMotion) porque cartas estáticas de imagem
@@ -46,17 +47,18 @@ export const MemoryGameScreen: React.FC<MemoryGameScreenProps> = ({
     .filter((item) => !item.isMotion)
     .map((item) => item.letter);
 
+  // Inicia ou reinicia o tabuleiro: sorteia 'pairs' letras estáticas, pré-carrega as imagens e embaralha os pares
   const startNewGame = (pairs: number = pairsCount) => {
     if (flipTimeoutRef.current) {
       clearTimeout(flipTimeoutRef.current);
       flipTimeoutRef.current = null;
     }
 
-    // Shuffle and pick letters
+    // Embaralha as 20 letras estáticas disponíveis e seleciona 4 (8 cartas) ou 6 (12 cartas)
     const shuffledPool = [...availableLetters].sort(() => Math.random() - 0.5);
     const chosenLetters = shuffledPool.slice(0, pairs);
 
-    // Preload sign images immediately to prevent delay or blank cards
+    // Pré-carrega as imagens de mão na memória do navegador para evitar atraso visual ao virar a carta
     chosenLetters.forEach((letter) => {
       const img1 = new Image();
       img1.src = `./assets/signs/${letter}.png`;
@@ -64,7 +66,7 @@ export const MemoryGameScreen: React.FC<MemoryGameScreenProps> = ({
       img2.src = `./signs/${letter}.png`;
     });
 
-    // Create 2 cards per letter: one with text letter, one with hand sign
+    // Cria 2 cartas complementares por letra: uma com o caractere ('letter') e outra com a mão em Libras ('sign')
     const deck: MemoryCard[] = [];
     chosenLetters.forEach((letter) => {
       deck.push({ id: `${letter}-letter`, letter, kind: 'letter' });
@@ -83,6 +85,8 @@ export const MemoryGameScreen: React.FC<MemoryGameScreenProps> = ({
     setIsGameStarted(true);
   };
 
+  // Controla o clique em uma carta com travas contra condição de corrida (cliques rápidos em 3+ cartas):
+  // bloqueia novos cliques se o jogo já terminou, se já há 2 cartas abertas aguardando avaliação ou se a carta já está aberta.
   const handleFlip = (card: MemoryCard) => {
     if (isWon) return;
     if (openCardIds.length >= 2) return;
@@ -103,7 +107,7 @@ export const MemoryGameScreen: React.FC<MemoryGameScreenProps> = ({
       const secondCard = card;
 
       if (firstCard && firstCard.letter === secondCard.letter) {
-        // MATCH!
+        // PAR CORRETO: mantém as duas cartas abertas em verde e verifica se todos os pares foram encontrados
         playSound.star(stats.soundEnabled);
         const nextMatched = [...matchedLetters, secondCard.letter];
         setMatchedLetters(nextMatched);
@@ -111,7 +115,7 @@ export const MemoryGameScreen: React.FC<MemoryGameScreenProps> = ({
         setFeedbackMessage('✓ Encontrou um par! Muito bem!');
 
         if (nextMatched.length === pairsCount) {
-          // VICTORY!
+          // VITÓRIA: aciona registrarVitoriaMemoria (+5 estrelas e +1 em memoryGameWins) e confetes
           setIsWon(true);
           setFeedbackMessage('🎉 Parabéns! Você encontrou todos os pares!');
           onRewardStars(5);
@@ -127,7 +131,7 @@ export const MemoryGameScreen: React.FC<MemoryGameScreenProps> = ({
           }
         }
       } else {
-        // NO MATCH: give user time to observe, then flip back
+        // PAR DIFERENTE: aguarda 1,1 segundo para o aluno memorizar as posições antes de desvirar automaticamente
         setFeedbackMessage('Cartas diferentes. Observe e tente outra vez!');
         flipTimeoutRef.current = setTimeout(() => {
           setOpenCardIds([]);

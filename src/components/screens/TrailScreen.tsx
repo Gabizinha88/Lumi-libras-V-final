@@ -108,6 +108,9 @@ export const TrailScreen: React.FC<TrailScreenProps> = ({
     onCompleteStage(stage.id, stage.rewardStars, stage.rewardXp);
   };
 
+  // Método validarResposta() da classe EtapaDaTrilha no Diagrama de Classes UML (UC04):
+  // avalia a alternativa clicada no quiz; em caso de erro permite tentar de novo sem perder vidas,
+  // e em caso de acerto avança automaticamente após 1,1s ou conclui a etapa na última pergunta.
   const validarResposta = (optionId: string, isCorrect: boolean) => {
     if (answerState === 'correct') return;
 

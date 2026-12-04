@@ -1,6 +1,6 @@
 /**
- * O que este arquivo faz: exibe o Passo 1 de uma etapa da trilha ("1. OBSERVE AS MÃOS"),
- * mostrando cada letra e sua configuração de mão antes do quiz.
+ * O que este arquivo faz: exibe o Passo 1 de uma etapa da trilha ("1. OBSERVE AS MÃOS" — UC03),
+ * mostrando cada letra e sua configuração de mão antes do quiz, com agrupamento por palavra na Etapa 8.
  * Quem usa: TrailScreen.tsx.
  */
 import React from 'react';
@@ -27,6 +27,18 @@ export const TrailObserveView: React.FC<TrailObserveViewProps> = ({
   onStartQuiz,
   celebrationModal
 }) => {
+  // Quando as letras possuem wordGroup (Etapa 8 - Soletrando Palavras), agrupa os cartões palavra por palavra
+  // (OI, PAZ, AMOR e BOM) para o aprendiz visualizar a datilologia completa de cada palavra.
+  const hasWordGroups = stage.letters.some((item) => Boolean(item.wordGroup));
+  const groupedWords = hasWordGroups
+    ? Array.from(new Set(stage.letters.map((item) => item.wordGroup).filter(Boolean) as string[])).map(
+        (word) => ({
+          word,
+          items: stage.letters.filter((item) => item.wordGroup === word)
+        })
+      )
+    : [];
+
   return (
     <div className="max-w-4xl mx-auto px-3 sm:px-6 py-4 space-y-6">
       {/* Main Observation Card */}
@@ -60,33 +72,81 @@ export const TrailObserveView: React.FC<TrailObserveViewProps> = ({
           </p>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 my-8">
-          {stage.letters.map((item, idx) => (
-            <div
-              key={idx}
-              className="h-full rounded-2xl bg-[#F4F1FD] dark:bg-[#181B38] p-2.5 sm:p-4 border border-indigo-100/70 dark:border-indigo-900/40 flex flex-col items-center transition-all hover:scale-102 hover:shadow-xs"
-            >
-              <span className="text-base sm:text-lg font-black text-indigo-700 dark:text-indigo-300 mb-2 font-outfit">
-                {item.letter}
-              </span>
+        {hasWordGroups ? (
+          <div className="space-y-6 my-8">
+            {groupedWords.map((group) => (
+              <div
+                key={group.word}
+                className="rounded-2xl bg-slate-50/80 dark:bg-slate-900/50 p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 space-y-3 text-left"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-100/90 dark:bg-indigo-950/90 text-indigo-800 dark:text-indigo-200 text-xs font-black tracking-wider uppercase font-outfit">
+                    Palavra: {group.word}
+                  </span>
+                  <span className="text-[11px] font-bold text-slate-400 dark:text-slate-500">
+                    {group.items.length} letras em sequência
+                  </span>
+                </div>
 
-              <div className="w-full aspect-square shrink-0 bg-white dark:bg-[#11162B] rounded-xl p-2 flex items-center justify-center border border-indigo-100/50 dark:border-slate-800 shadow-2xs">
-                <img
-                  src={item.signImagePath}
-                  alt={`Sinal da letra ${item.letter} em Libras`}
-                  className="w-full h-full object-contain pointer-events-none select-none drop-shadow-xs"
-                  loading="eager"
-                />
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4">
+                  {group.items.map((item, idx) => (
+                    <div
+                      key={`${group.word}-${idx}`}
+                      className="h-full rounded-2xl bg-[#F4F1FD] dark:bg-[#181B38] p-2.5 sm:p-4 border border-indigo-100/70 dark:border-indigo-900/40 flex flex-col items-center transition-all hover:scale-102 hover:shadow-xs"
+                    >
+                      <span className="text-base sm:text-lg font-black text-indigo-700 dark:text-indigo-300 mb-2 font-outfit">
+                        {item.letter}
+                      </span>
+
+                      <div className="w-full aspect-square shrink-0 bg-white dark:bg-[#11162B] rounded-xl p-2 flex items-center justify-center border border-indigo-100/50 dark:border-slate-800 shadow-2xs">
+                        <img
+                          src={item.signImagePath}
+                          alt={`Sinal da letra ${item.letter} em Libras`}
+                          className="w-full h-full object-contain pointer-events-none select-none drop-shadow-xs"
+                          loading="eager"
+                        />
+                      </div>
+
+                      {item.tip && (
+                        <span className="w-full text-[10px] text-slate-500 dark:text-slate-400 font-medium text-center leading-snug break-words mt-2">
+                          {item.tip}
+                        </span>
+                      )}
+                    </div>
+                  ))}
+                </div>
               </div>
-
-              {item.tip && (
-                <span className="w-full text-[10px] text-slate-500 dark:text-slate-400 font-medium text-center leading-snug break-words mt-2">
-                  {item.tip}
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4 my-8">
+            {stage.letters.map((item, idx) => (
+              <div
+                key={idx}
+                className="h-full rounded-2xl bg-[#F4F1FD] dark:bg-[#181B38] p-2.5 sm:p-4 border border-indigo-100/70 dark:border-indigo-900/40 flex flex-col items-center transition-all hover:scale-102 hover:shadow-xs"
+              >
+                <span className="text-base sm:text-lg font-black text-indigo-700 dark:text-indigo-300 mb-2 font-outfit">
+                  {item.letter}
                 </span>
-              )}
-            </div>
-          ))}
-        </div>
+
+                <div className="w-full aspect-square shrink-0 bg-white dark:bg-[#11162B] rounded-xl p-2 flex items-center justify-center border border-indigo-100/50 dark:border-slate-800 shadow-2xs">
+                  <img
+                    src={item.signImagePath}
+                    alt={`Sinal da letra ${item.letter} em Libras`}
+                    className="w-full h-full object-contain pointer-events-none select-none drop-shadow-xs"
+                    loading="eager"
+                  />
+                </div>
+
+                {item.tip && (
+                  <span className="w-full text-[10px] text-slate-500 dark:text-slate-400 font-medium text-center leading-snug break-words mt-2">
+                    {item.tip}
+                  </span>
+                )}
+              </div>
+            ))}
+          </div>
+        )}
 
         <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
           <span className="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400">

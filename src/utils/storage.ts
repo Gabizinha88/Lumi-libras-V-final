@@ -11,10 +11,12 @@ export const getLocalDateString = (d: Date = new Date()): string => {
   return `${year}-${month}-${day}`;
 };
 
+// Retorna a data de hoje no formato 'YYYY-MM-DD' usando o relógio local do dispositivo
 export const getTodayDateString = (): string => {
   return getLocalDateString(new Date());
 };
 
+// Traduz o número do nível (calculado a cada 50 XP) em um título lúdico motivacional para o aprendiz
 export const getLevelTitle = (level: number): string => {
   if (level <= 1) return 'Lumi Aprendiz';
   if (level === 2) return 'Explorador de Sinais';

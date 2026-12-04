@@ -55,6 +55,8 @@ interface ModalState {
   mediaCredits: boolean;
 }
 
+// Extrai apenas os campos mutáveis de progresso e preferências de um UserAccount,
+// fornecendo valores seguros padrão caso não haja sessão ativa.
 function extrairProgressoDoUsuario(user: UserAccount | null): UserProgressState {
   if (!user) {
     return {
@@ -145,6 +147,8 @@ export default function App() {
     }
   }, [currentUser?.id, progress]);
 
+  // Aplica dinamicamente as classes CSS de acessibilidade (.dark, .high-contrast e .font-size-large)
+  // diretamente nos elementos <html> e <body> sempre que o aprendiz altera suas preferências (UC12 / RNF03).
   useEffect(() => {
     document.documentElement.classList.toggle('dark', stats.darkMode);
     document.body.classList.toggle('dark', stats.darkMode);
@@ -158,6 +162,7 @@ export default function App() {
     document.documentElement.classList.toggle('font-size-large', stats.fontSize === 'large');
   }, [stats.fontSize]);
 
+  // Se o aprendiz desativar o som, interrompe imediatamente qualquer fala residual da Web Speech API
   useEffect(() => {
     if (!stats.soundEnabled) {
       playSound.stopSpeaking();
@@ -165,7 +170,7 @@ export default function App() {
   }, [stats.soundEnabled]);
 
   // =========================================================
-  // AÇÕES DE GAMIFICAÇÃO (regras puras em src/logic/gamification.ts)
+  // AÇÕES DE GAMIFICAÇÃO (delegam cálculos puros para src/logic/gamification.ts)
   // =========================================================
   const handleHighFiveReward = (amount: number) => {
     setProgress((prev) => ({
@@ -189,6 +194,8 @@ export default function App() {
     setProgress((prev) => concluirEtapa(prev, stageId, starsReward, xpReward));
   };
 
+  // Método desbloquearFigurinha() do Diagrama de Classes UML (UC11):
+  // adiciona o ID da figurinha ao álbum do usuário sem descontar estrelas (funciona por meta acumulada).
   const desbloquearFigurinha = (stickerId: string) => {
     setProgress((prev) => {
       if (prev.unlockedStickers.includes(stickerId)) return prev;
@@ -205,7 +212,7 @@ export default function App() {
       try {
         localStorage.setItem('lumilibras_sidebar_collapsed', String(next));
       } catch {
-        // ignore
+        // Ignora erro caso o navegador bloqueie escrita no localStorage
       }
       return next;
     });
@@ -217,12 +224,15 @@ export default function App() {
     setCurrentTab('memory-game');
   };
 
+  // Método atualizarAcessibilidade() do Diagrama de Classes UML (UC12):
+  // atualiza preferências visuais e sonoras dentro de stats (som, alto contraste, modo escuro e tamanho da fonte).
   const atualizarAcessibilidade = (atualizador: (s: typeof stats) => typeof stats) => {
     setProgress((prev) => ({ ...prev, stats: atualizador(prev.stats) }));
   };
 
   const handleToggleDarkMode = () => atualizarAcessibilidade((s) => ({ ...s, darkMode: !s.darkMode }));
 
+  // Encerra tanto a sessão local (inclusive Visitante) quanto a sessão do Firebase Auth (UC14)
   const handleLogout = () => {
     logoutUser();
     encerrarSessao();
@@ -237,6 +247,7 @@ export default function App() {
     setCurrentTab('home');
   };
 
+  // Cria uma sessão temporária local ('guest_session') para experimentar o app sem cadastro prévio (Visitante)
   const handleExploreAsGuest = () => {
     const guestUser = createInitialUserProgress('Visitante', '', 'guest_session');
     setCurrentUser(guestUser);

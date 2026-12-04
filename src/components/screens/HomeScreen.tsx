@@ -33,6 +33,7 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   onOpenTipModal,
   onStartExpressGame
 }) => {
+  // Calcula quantas etapas da trilha já foram concluídas e descobre qual é a próxima etapa pendente
   const completedStagesCount = completedTrailNodes.filter(
     (id) => ALPHABET_TRAIL_STAGES.some((s) => s.id === id) || ['node-1', 'node-2'].includes(id)
   ).length;
@@ -40,12 +41,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   const trailProgressPercent = Math.min(100, Math.round((completedStagesCount / totalTrailStages) * 100));
   const nextTrailStage = ALPHABET_TRAIL_STAGES.find((s) => !completedTrailNodes.includes(s.id));
 
+  // Define dinamicamente o rótulo do botão principal do banner ("Começar", "Continuar" ou "Rever trilha")
   const heroPrimaryCtaLabel = !hasStartedTrail
     ? `Começar: ${ALPHABET_TRAIL_STAGES[0].title}`
     : nextTrailStage
     ? `Continuar: ${nextTrailStage.title}`
     : 'Rever trilha completa';
 
+  // Monta os 7 dias da semana atual (Seg a Dom) e verifica se o cumprimento "Toca aqui!" já foi feito hoje
   const weekDays = calcularSemanaTreino(stats);
   const trainedDaysCount = weekDays.filter((d) => d.isTrained).length;
   const isTodayTrained = weekDays.some((d) => d.isToday && d.isTrained);

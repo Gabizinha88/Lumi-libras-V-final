@@ -38,6 +38,9 @@ export const AlphabetScreen: React.FC<AlphabetScreenProps> = ({
   const currentItem: AlphabetItem =
     RECOVERED_ALPHABET_DATA[currentIndex >= 0 ? currentIndex : 0];
 
+  // Método selecionarLetra() da classe LetraDoAlfabeto no Diagrama de Classes UML (UC06):
+  // exibe a letra escolhida em destaque e, caso seja a primeira exploração daquela letra,
+  // registra no array seenAlphabetLetters e recompensa o aprendiz com +1 estrela (+5 XP).
   const selecionarLetra = (letter: string) => {
     playSound.pop(stats.soundEnabled);
     setSelectedLetter(letter);

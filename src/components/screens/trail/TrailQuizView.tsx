@@ -1,6 +1,6 @@
 /**
- * O que este arquivo faz: exibe o Passo 2 de uma etapa da trilha ("2. ENCONTRE A MÃO"),
- * apresentando a letra-alvo e 3 opções de sinais em Libras com feedback visual imediato.
+ * O que este arquivo faz: exibe o Passo 2 de uma etapa da trilha ("2. ENCONTRE A MÃO" — UC04),
+ * apresentando a letra-alvo, o marcador visual de soletração por palavra (Etapa 8) e 3 opções de sinais com feedback imediato.
  * Quem usa: TrailScreen.tsx.
  */
 import React from 'react';
@@ -67,6 +67,36 @@ export const TrailQuizView: React.FC<TrailQuizViewProps> = ({
         </div>
 
         <div className="text-center space-y-3 mb-8">
+          {/* Na Etapa 8 (Soletrando Palavras), exibe o progresso visual dentro da palavra atual:
+              letras já acertadas ficam verdes, a letra da vez fica em azul e as próximas ficam neutras */}
+          {currentQuestion.wordContext && (
+            <div className="inline-flex flex-col items-center gap-1.5 px-4 py-2 rounded-2xl bg-indigo-50/90 dark:bg-indigo-950/70 border border-indigo-100 dark:border-indigo-900/60">
+              <span className="text-[10px] font-black uppercase tracking-wider text-indigo-600 dark:text-indigo-300 font-outfit">
+                Soletrando a palavra
+              </span>
+              <div className="flex items-center gap-1.5">
+                {currentQuestion.wordContext.word.split('').map((char, idx) => {
+                  const isDone = idx < currentQuestion.wordContext!.letterIndex;
+                  const isCurrent = idx === currentQuestion.wordContext!.letterIndex;
+                  return (
+                    <span
+                      key={idx}
+                      className={`w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center text-xs sm:text-sm font-black font-outfit transition-all ${
+                        isCurrent
+                          ? 'bg-[#2952E3] text-white shadow-xs scale-110 ring-2 ring-blue-300 dark:ring-blue-700'
+                          : isDone
+                          ? 'bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-700'
+                          : 'bg-white dark:bg-slate-900 text-slate-400 dark:text-slate-500 border border-slate-200 dark:border-slate-700'
+                      }`}
+                    >
+                      {char}
+                    </span>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white font-outfit">
             Qual mão combina com esta letra?
           </h3>

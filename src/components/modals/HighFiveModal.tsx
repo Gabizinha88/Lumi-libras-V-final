@@ -23,6 +23,8 @@ export const HighFiveModal: React.FC<HighFiveModalProps> = ({
   soundEnabled,
   alreadyClaimedToday = false
 }) => {
+  // Ao abrir o modal, verifica se o cumprimento diário já foi resgatado hoje (alreadyClaimedToday):
+  // se ainda não foi, toca a fanfarra, lança confetes e concede +3 estrelas (+15 XP).
   useEffect(() => {
     if (isOpen && !alreadyClaimedToday) {
       playSound.highFive(soundEnabled);

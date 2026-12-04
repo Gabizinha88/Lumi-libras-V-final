@@ -10,6 +10,8 @@ import { saveAccount, UserAccount } from '../../utils/auth';
 import { LoginForm } from './auth/LoginForm';
 import { RegisterForm } from './auth/RegisterForm';
 
+// Traduz os códigos técnicos do Firebase Auth (ex.: 'auth/email-already-in-use')
+// em mensagens claras e acolhedoras em português para o aprendiz (RNF02 / Usabilidade)
 function obterMensagemErroFirebase(err: unknown): string {
   const codigo =
     typeof err === 'object' && err !== null && 'code' in err

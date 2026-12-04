@@ -42,12 +42,14 @@ export const Header: React.FC<HeaderProps> = ({
   const [isLevelTooltipOpen, setIsLevelTooltipOpen] = useState(false);
   const levelTooltipId = useId();
 
+  // Calcula quanto XP falta para o próximo nível (regra linear: 50 XP por nível) para exibir no tooltip acessível
   const nextLevel = stats.level + 1;
   const nextLevelXp = stats.level * 50;
   const xpRemaining = Math.max(0, nextLevelXp - stats.xp);
   const nextLevelTitle = getLevelTitle(nextLevel);
   const levelTooltipText = `${stats.xp} XP — faltam ${xpRemaining} XP para o Nível ${nextLevel} (${nextLevelTitle})`;
 
+  // Acessibilidade por teclado: permite fechar o balão de XP pressionando a tecla Escape
   useEffect(() => {
     if (!isLevelTooltipOpen) return;
     const handleKeyDown = (event: KeyboardEvent) => {
@@ -61,9 +63,9 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header className="sticky top-0 z-30 flex items-center justify-between px-2.5 sm:px-8 py-2 sm:py-3.5 bg-white/90 dark:bg-[#0E172E]/90 backdrop-blur-md border-b border-slate-100 dark:border-slate-800/90 transition-colors flex-nowrap w-full">
-      {/* Left Badges: Hamburger Menu Button, Stars & Daily Streak */}
+      {/* Emblemas à esquerda: botão do menu lateral, contador de estrelas e ofensiva de dias (streak) */}
       <div className="flex items-center gap-1.5 sm:gap-3 shrink-0 flex-nowrap">
-        {/* Unified hamburger toggle button (handles mobile open & desktop collapse toggle) */}
+        {/* Botão unificado de menu: abre a gaveta deslizante no celular (< 768px) ou recolhe/expande a Sidebar no desktop */}
         <button
           onClick={() => {
             playSound.pop(stats.soundEnabled);

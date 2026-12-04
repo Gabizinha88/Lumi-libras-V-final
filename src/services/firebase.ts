@@ -23,13 +23,17 @@ import {
 import firebaseConfig from '../../firebase-config.json';
 import { UserAccount, createInitialUserProgress } from '../utils/auth';
 
-// Initialize Firebase App
+// Inicializa o app Firebase em padrão Singleton (evita recriar instância durante Hot Reload do Vite)
 const app = !getApps().length ? initializeApp(firebaseConfig) : getApp();
 
+// Conecta ao banco NoSQL Cloud Firestore usando o ID de banco configurado em firebase-config.json
 export const db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+
+// Inicializa o serviço Firebase Authentication e o provedor OAuth 2.0 do Google
 export const auth = getAuth(app);
 export const googleProvider = new GoogleAuthProvider();
 
+// Tipos de operação padronizados para diagnóstico estruturado caso ocorra erro de permissão ou rede no Firestore
 export enum OperationType {
   CREATE = 'create',
   UPDATE = 'update',
@@ -77,7 +81,7 @@ export function handleFirestoreError(error: unknown, operationType: OperationTyp
   throw new Error(JSON.stringify(errInfo));
 }
 
-// Test connection on boot
+// Verificação leve de conectividade ao iniciar o aplicativo (registra aviso amigável caso o navegador esteja offline)
 export async function testConnection() {
   try {
     await getDocFromServer(doc(db, 'test', 'connection'));
@@ -249,7 +253,8 @@ export async function signOutFirebase(): Promise<void> {
   }
 }
 
-// Aliases alinhados ao diagrama de classes do TCC
+// Apelidos (aliases) em português alinhados 1:1 aos métodos da classe Usuario no Diagrama de Classes UML do TCC.
+// Apontam diretamente para as funções reais acima, mantendo compatibilidade sem duplicar lógica.
 export const salvarProgresso = saveUserToFirestore;
 export const carregarProgresso = loadUserFromFirestore;
 export const cadastrar = registerWithFirebaseEmail;

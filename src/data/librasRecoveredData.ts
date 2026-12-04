@@ -2,12 +2,13 @@
  * O que este arquivo faz: contém o acervo ativo das 26 letras do alfabeto manual (com marcação de movimento)
  * e dos 30 sinais do cotidiano em vídeo (acervo UFV/CEAD) organizados por categoria.
  * Quem usa: AlphabetScreen.tsx, DailySignsScreen.tsx e MemoryGameScreen.tsx.
+ * Relação com o TCC: materializa as instâncias das classes LetraDoAlfabeto e Sinal do Diagrama de Classes UML.
  */
 export interface AlphabetItem {
   letter: string;
   example: string;
   emoji: string;
-  isMotion: boolean;
+  isMotion: boolean; // true para H, J, K, X, Y, Z (exigem movimento no espaço e apoio de vídeo da UFSM)
   imageSrc: string;
 }
 
@@ -30,8 +31,10 @@ export interface SignCategory {
   description: string;
 }
 
+// Vídeo institucional de referência do Núcleo de Tecnologia Educacional da UFSM para letras com movimento
 export const UFSM_ALPHABET_VIDEO_URL = 'https://ntetube.nte.ufsm.br/v/1527000916';
 
+// Letras dinâmicas do alfabeto manual em Libras (filtradas no Jogo da Memória por exigirem movimento)
 export const MOTION_LETTERS = ['H', 'J', 'K', 'X', 'Y', 'Z'];
 
 export const RECOVERED_ALPHABET_DATA: AlphabetItem[] = [

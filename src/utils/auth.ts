@@ -2,10 +2,13 @@
  * O que este arquivo faz: gerencia o cache local da sessão ativa e o progresso inicial no localStorage
  * (usado para cache imediato de contas autenticadas no Firebase e para o modo visitante).
  * Quem usa: App.tsx, AuthModal.tsx, ProfileModal.tsx e services/firebase.ts.
+ * Arquitetura híbrida (TCC): o localStorage funciona como primeira camada (leitura instantânea e suporte ao Visitante),
+ * enquanto o Cloud Firestore funciona como persistência em nuvem para usuários cadastrados (UID real).
  */
 import { UserStats } from '../types';
 import { getTodayDateString } from './storage';
 
+// Estrutura que representa a classe 'Usuario' do Diagrama de Classes UML e o documento em users/{uid} no Firestore
 export interface UserAccount {
   id: string;
   name: string;
@@ -21,6 +24,7 @@ export interface UserAccount {
   lastActiveDate: string;
 }
 
+// Chaves utilizadas para persistir contas e o ID da sessão atual no navegador (window.localStorage)
 const USERS_STORAGE_KEY = 'lumi_libras_accounts_v1';
 const CURRENT_SESSION_KEY = 'lumi_libras_active_session_id';
 

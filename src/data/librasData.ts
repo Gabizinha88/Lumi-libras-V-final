@@ -2,9 +2,12 @@
  * O que este arquivo faz: armazena o catálogo de conquistas gamificadas (ACHIEVEMENTS_DATA)
  * e as dicas pedagógicas exibidas pelo mascote Lumi (LUMI_TIPS).
  * Quem usa: AchievementsScreen.tsx e LumiTipModal.tsx.
+ * Nota arquitetural (TCC): conteúdos pedagógicos estáticos ficam no código da aplicação (e não no Firestore)
+ * para evitar leituras desnecessárias na nuvem e permitir carregamento instantâneo.
  */
 import { Achievement } from '../types';
 
+// Catálogo base das 6 medalhas: o campo 'unlocked' real de cada aluno é recalculado em tempo de execução por avaliarConquistas()
 export const ACHIEVEMENTS_DATA: Achievement[] = [
   {
     id: 'first-sign',

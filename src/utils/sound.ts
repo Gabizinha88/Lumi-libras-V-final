@@ -23,7 +23,7 @@ function getAudioContext(): AudioContext | null {
 }
 
 export const playSound = {
-  // Gentle pop/click for UI buttons
+  // Clique suave ("pop") para botões gerais: onda senoidal curta subindo de 440 Hz (Lá4) para 880 Hz (Lá5) em 80ms
   pop: (enabled = true) => {
     if (!enabled) return;
     try {
@@ -41,17 +41,17 @@ export const playSound = {
       osc.start();
       osc.stop(ctx.currentTime + 0.08);
     } catch {
-      // ignore
+      // Ignora silenciosamente caso o dispositivo não possua saída de áudio
     }
   },
 
-  // Cheerful star chime sound
+  // Som alegre de estrela conquistada: arpejo ascendente de Dó Maior (Dó5, Mi5, Sol5, Dó6) em onda triangular
   star: (enabled = true) => {
     if (!enabled) return;
     try {
       const ctx = getAudioContext();
       if (!ctx) return;
-      const notes = [523.25, 659.25, 783.99, 1046.5]; // C5, E5, G5, C6
+      const notes = [523.25, 659.25, 783.99, 1046.5]; // Dó5, Mi5, Sol5, Dó6
       notes.forEach((freq, i) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
@@ -65,17 +65,17 @@ export const playSound = {
         osc.stop(ctx.currentTime + i * 0.07 + 0.35);
       });
     } catch {
-      // ignore
+      // Ignora silenciosamente
     }
   },
 
-  // High-five celebration fanfare
+  // Acorde simultâneo comemorativo do cumprimento diário ("Toca aqui!")
   highFive: (enabled = true) => {
     if (!enabled) return;
     try {
       const ctx = getAudioContext();
       if (!ctx) return;
-      const chord = [392.00, 523.25, 659.25, 783.99]; // G4, C5, E5, G5
+      const chord = [392.00, 523.25, 659.25, 783.99]; // Sol4, Dó5, Mi5, Sol5
       chord.forEach((freq) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
@@ -89,17 +89,17 @@ export const playSound = {
         osc.stop(ctx.currentTime + 0.4);
       });
     } catch {
-      // ignore
+      // Ignora silenciosamente
     }
   },
 
-  // Correct answer chime
+  // Som de resposta correta no quiz da trilha: sequência rápida e cristalina em onda senoidal
   correct: (enabled = true) => {
     if (!enabled) return;
     try {
       const ctx = getAudioContext();
       if (!ctx) return;
-      const notes = [523.25, 659.25, 783.99, 1046.5]; // C5, E5, G5, C6
+      const notes = [523.25, 659.25, 783.99, 1046.5]; // Dó5, Mi5, Sol5, Dó6
       notes.forEach((freq, idx) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
@@ -113,11 +113,11 @@ export const playSound = {
         osc.stop(ctx.currentTime + idx * 0.06 + 0.25);
       });
     } catch {
-      // ignore
+      // Ignora silenciosamente
     }
   },
 
-  // Gentle error sound
+  // Som suave de tentativa incorreta no quiz (grave curto de 220 Hz descendo para 160 Hz, sem ser punitivo/estridente)
   error: (enabled = true) => {
     if (!enabled) return;
     try {
@@ -135,11 +135,11 @@ export const playSound = {
       osc.start();
       osc.stop(ctx.currentTime + 0.18);
     } catch {
-      // ignore
+      // Ignora silenciosamente
     }
   },
 
-  // Big celebration fanfare
+  // Fanfarra de vitória ao concluir uma etapa inteira da trilha
   celebrate: (enabled = true) => {
     if (!enabled) return;
     try {
@@ -161,7 +161,7 @@ export const playSound = {
         osc.stop(start + dur);
       });
     } catch {
-      // ignore
+      // Ignora silenciosamente
     }
   },
 

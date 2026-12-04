@@ -48,6 +48,8 @@ export const DailySignsScreen: React.FC<DailySignsScreenProps> = ({
     practicedWords.includes(w.id)
   ).length;
 
+  // Abre o modal de vídeo do sinal escolhido; o botão "Já pratiquei" começa bloqueado (videoWatched = false)
+  // até que o evento onEnded do player HTML5 confirme que o vídeo foi assistido até o fim (anti-atalho pedagógico).
   const handleOpenWord = (word: WordSignItem) => {
     playSound.pop(stats.soundEnabled);
     setActiveWord(word);
@@ -60,6 +62,7 @@ export const DailySignsScreen: React.FC<DailySignsScreenProps> = ({
     setActiveWord(null);
   };
 
+  // Ajusta a taxa de reprodução nativa do elemento <video> (1x, 0.75x ou 0.5x para observar detalhes motores)
   const handleSpeedChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
     const speed = parseFloat(e.target.value);
     setPlaybackSpeed(speed);
@@ -68,6 +71,8 @@ export const DailySignsScreen: React.FC<DailySignsScreenProps> = ({
     }
   };
 
+  // Método reproduzirVideo() da classe Sinal no Diagrama de Classes UML (UC07):
+  // rebobina o vídeo para o início (currentTime = 0) e inicia novamente a reprodução.
   const reproduzirVideo = () => {
     playSound.pop(stats.soundEnabled);
     if (videoRef.current) {
@@ -76,6 +81,8 @@ export const DailySignsScreen: React.FC<DailySignsScreenProps> = ({
     }
   };
 
+  // Método marcarPraticado() da classe Sinal no Diagrama de Classes UML (UC08):
+  // registra o ID do sinal em practicedWords (apenas uma vez por sinal) e concede +1 estrela (+5 XP).
   const marcarPraticado = () => {
     if (!activeWord || practicedWords.includes(activeWord.id)) return;
 

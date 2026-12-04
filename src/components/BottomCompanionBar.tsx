@@ -27,6 +27,8 @@ export const BottomCompanionBar: React.FC<BottomCompanionBarProps> = ({
   const titleId = useId();
   const dialogId = useId();
 
+  // Acessibilidade (WCAG): fecha o card flutuante do Lumi ao apertar 'Escape' (devolvendo foco ao botão)
+  // ou ao clicar fora do componente na tela (pointerdown)
   useEffect(() => {
     if (!isOpen) return;
 

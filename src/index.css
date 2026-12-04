@@ -2,15 +2,19 @@
  * O que este arquivo faz: folha de estilos global (Tailwind CSS v4, fonte Libras-2016,
  * modo escuro, alto contraste, ampliação de fonte e animações da interface).
  * Quem usa: src/main.tsx.
+ * Nota para a banca: os recursos de acessibilidade visual (RNF03 / UC12) são aplicados via classes CSS
+ * na raiz do documento (.dark, .high-contrast e .font-size-large), garantindo resposta instantânea sem recarregar a tela.
  */
 @import "tailwindcss";
 
+/* Tipografia acadêmica gratuita Libras-2016 (UTFPR) que mapeia letras para configurações de mão */
 @font-face {
   font-family: 'Libras2016';
   src: url('/fonts/Libras-2016.ttf') format('truetype');
   font-display: swap;
 }
 
+/* Habilita o modificador dark: do Tailwind CSS v4 sempre que a classe .dark estiver ativa no HTML ou body */
 @custom-variant dark (&:where(.dark, .dark *));
 
 @layer base {
@@ -23,12 +27,14 @@
   }
 }
 
+/* Cores base do Modo Escuro (fundo azul-marinho profundo para conforto visual) */
 html.dark, body.dark {
   background-color: #0A1128;
   color: #E2E8F0;
 }
 
-/* High visibility pure white hand outlines in dark mode */
+/* Por quê: as ilustrações PNG das mãos têm traço preto; no modo escuro usamos brightness(0) + invert(1)
+   para transformar o contorno em branco nítido, preservando a leitura anatômica dos dedos */
 html.dark img[src*="/assets/signs/"],
 body.dark img[src*="/assets/signs/"],
 .dark img[src*="/assets/signs/"],
@@ -80,7 +86,8 @@ body.dark img[alt*="sinal"] {
   animation: sparkle 3s ease-in-out infinite;
 }
 
-/* Accessible high-contrast mode helper - zero layout shift, preserves viewport positioning */
+/* Modo Alto Contraste acessível: reforça peso tipográfico, bordas e anéis de foco de teclado (focus-visible)
+   sem deslocar o layout (zero layout shift) */
 body.high-contrast {
   --tw-border-opacity: 1;
 }
@@ -111,12 +118,12 @@ html.dark body.high-contrast button:focus-visible {
   outline: 3px solid #38bdf8 !important;
 }
 
-/* Real font enlargement scaling - scales all rem-based typography by ~22% */
+/* Ampliação real de fonte: aumenta o font-size raiz em 22%, escalando proporcionalmente todos os textos em rem */
 html.font-size-large {
   font-size: 122% !important;
 }
 
-/* Tactile 3D Buttons & Animations from Lumi Libras Stitch */
+/* Botões táteis 3D (efeito de botão físico pressionável usado na LandingScreen e nos modais de autenticação) */
 .btn-3d {
   transition: all 0.1s ease-in-out;
   position: relative;

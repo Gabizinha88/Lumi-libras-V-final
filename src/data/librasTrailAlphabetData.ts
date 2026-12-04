@@ -2,6 +2,8 @@
  * O que este arquivo faz: define as 9 etapas sequenciais da Trilha de Aprendizado (etapa_1 até etapa_9),
  * com letras, ilustrações de mão, perguntas de quiz e recompensas de estrelas/XP.
  * Quem usa: TrailScreen.tsx e HomeScreen.tsx.
+ * Nota pedagógica (TCC): em vez de seguir ordem alfabética rígida (A-Z), as 26 letras foram agrupadas
+ * por afinidade motora/visual (vogais, mão aberta, dedos estendidos, letras espelhadas M/N e U/V/W, e letras com movimento).
  */
 import { TrailAlphabetStage } from '../types';
 
@@ -409,6 +411,8 @@ export const ALPHABET_TRAIL_STAGES: TrailAlphabetStage[] = [
       }
     ]
   },
+  // Etapa 8 (Soletrando Palavras — Quadro 6 da monografia): faz a ponte entre letras isoladas (Etapas 1–7)
+  // e a datilologia completa de 4 palavras curtas (OI, PAZ, AMOR e BOM), totalizando 12 letras em sequência.
   {
     id: 'etapa_8',
     stageNumber: 8,
@@ -418,56 +422,172 @@ export const ALPHABET_TRAIL_STAGES: TrailAlphabetStage[] = [
     rewardStars: 30,
     rewardXp: 60,
     letters: [
-      { letter: 'O', name: 'Letra O', signImagePath: './assets/signs/O.png', tip: 'Primeira letra de OI e segunda de BOM.' },
-      { letter: 'I', name: 'Letra I', signImagePath: './assets/signs/I.png', tip: 'Segunda letra de OI.' },
-      { letter: 'P', name: 'Letra P', signImagePath: './assets/signs/P.png', tip: 'Primeira letra de PAZ.' },
-      { letter: 'A', name: 'Letra A', signImagePath: './assets/signs/A.png', tip: 'Segunda letra de PAZ e primeira de AMOR.' },
-      { letter: 'Z', name: 'Letra Z', signImagePath: './assets/signs/Z.png', tip: 'Letra final de PAZ desenhada no ar.' }
+      // wordGroup agrupa visualmente as mãos por palavra na fase de observação (TrailObserveView.tsx)
+      // Palavra 1: OI (2 letras)
+      { letter: 'O', name: 'Letra O', signImagePath: './assets/signs/O.png', tip: '1ª letra de OI: todos os dedos formam um círculo.', wordGroup: 'OI' },
+      { letter: 'I', name: 'Letra I', signImagePath: './assets/signs/I.png', tip: '2ª letra de OI: apenas o mindinho esticado para cima.', wordGroup: 'OI' },
+      // Palavra 2: PAZ
+      { letter: 'P', name: 'Letra P', signImagePath: './assets/signs/P.png', tip: '1ª letra de PAZ: mão em K deitada apontando para o lado.', wordGroup: 'PAZ' },
+      { letter: 'A', name: 'Letra A', signImagePath: './assets/signs/A.png', tip: '2ª letra de PAZ: punho fechado com polegar na lateral.', wordGroup: 'PAZ' },
+      { letter: 'Z', name: 'Letra Z', signImagePath: './assets/signs/Z.png', tip: '3ª letra de PAZ: indicador desenha o Z no ar.', wordGroup: 'PAZ' },
+      // Palavra 3: AMOR
+      { letter: 'A', name: 'Letra A', signImagePath: './assets/signs/A.png', tip: '1ª letra de AMOR: punho fechado com polegar ao lado.', wordGroup: 'AMOR' },
+      { letter: 'M', name: 'Letra M', signImagePath: './assets/signs/M.png', tip: '2ª letra de AMOR: três dedos apontados para baixo.', wordGroup: 'AMOR' },
+      { letter: 'O', name: 'Letra O', signImagePath: './assets/signs/O.png', tip: '3ª letra de AMOR: dedos curvados em círculo.', wordGroup: 'AMOR' },
+      { letter: 'R', name: 'Letra R', signImagePath: './assets/signs/R.png', tip: '4ª letra de AMOR: indicador e médio cruzados.', wordGroup: 'AMOR' },
+      // Palavra 4: BOM
+      { letter: 'B', name: 'Letra B', signImagePath: './assets/signs/B.png', tip: '1ª letra de BOM: quatro dedos unidos para cima.', wordGroup: 'BOM' },
+      { letter: 'O', name: 'Letra O', signImagePath: './assets/signs/O.png', tip: '2ª letra de BOM: mão arredondada formando o O.', wordGroup: 'BOM' },
+      { letter: 'M', name: 'Letra M', signImagePath: './assets/signs/M.png', tip: '3ª letra de BOM: três dedos voltados para baixo.', wordGroup: 'BOM' }
     ],
     questions: [
+      // Soletrando OI (O - I)
       {
         id: 'q_8_1',
         targetLetter: 'O',
-        prompt: 'Para soletrar "OI", qual é a primeira letra?',
+        prompt: 'Qual mão combina com esta letra?',
+        wordContext: { word: 'OI', letterIndex: 0 },
         options: [
           { id: 'opt_1', signImagePath: './assets/signs/O.png', isCorrect: true },
           { id: 'opt_2', signImagePath: './assets/signs/I.png', isCorrect: false },
           { id: 'opt_3', signImagePath: './assets/signs/U.png', isCorrect: false }
         ],
-        hint: 'Comece fazendo o círculo da letra O!'
+        hint: '1ª letra de OI: comece fazendo o círculo da letra O!'
       },
       {
         id: 'q_8_2',
         targetLetter: 'I',
-        prompt: 'E qual é a segunda letra para terminar a palavra "OI"?',
+        prompt: 'Qual mão combina com esta letra?',
+        wordContext: { word: 'OI', letterIndex: 1 },
         options: [
           { id: 'opt_1', signImagePath: './assets/signs/E.png', isCorrect: false },
           { id: 'opt_2', signImagePath: './assets/signs/I.png', isCorrect: true },
           { id: 'opt_3', signImagePath: './assets/signs/L.png', isCorrect: false }
         ],
-        hint: 'Erga o dedinho mindinho para a letra I!'
+        hint: '2ª letra de OI: erga o dedinho mindinho para finalizar OI!'
       },
+      // Soletrando PAZ (P - A - Z)
       {
         id: 'q_8_3',
         targetLetter: 'P',
-        prompt: 'Para soletrar a palavra "PAZ", qual mão representa a letra P?',
+        prompt: 'Qual mão combina com esta letra?',
+        wordContext: { word: 'PAZ', letterIndex: 0 },
         options: [
           { id: 'opt_1', signImagePath: './assets/signs/P.png', isCorrect: true },
           { id: 'opt_2', signImagePath: './assets/signs/B.png', isCorrect: false },
           { id: 'opt_3', signImagePath: './assets/signs/K.png', isCorrect: false }
         ],
-        hint: 'A mão em K apontada para o lado com o médio para baixo.'
+        hint: '1ª letra de PAZ: mão em K deitada com o dedo médio apontando para baixo.'
       },
       {
         id: 'q_8_4',
+        targetLetter: 'A',
+        prompt: 'Qual mão combina com esta letra?',
+        wordContext: { word: 'PAZ', letterIndex: 1 },
+        options: [
+          { id: 'opt_1', signImagePath: './assets/signs/S.png', isCorrect: false },
+          { id: 'opt_2', signImagePath: './assets/signs/A.png', isCorrect: true },
+          { id: 'opt_3', signImagePath: './assets/signs/E.png', isCorrect: false }
+        ],
+        hint: '2ª letra de PAZ: punho fechado com o polegar encostado na lateral!'
+      },
+      {
+        id: 'q_8_5',
         targetLetter: 'Z',
-        prompt: 'Qual letra finaliza a palavra "PAZ"?',
+        prompt: 'Qual mão combina com esta letra?',
+        wordContext: { word: 'PAZ', letterIndex: 2 },
         options: [
           { id: 'opt_1', signImagePath: './assets/signs/S.png', isCorrect: false },
           { id: 'opt_2', signImagePath: './assets/signs/X.png', isCorrect: false },
           { id: 'opt_3', signImagePath: './assets/signs/Z.png', isCorrect: true }
         ],
-        hint: 'O zigue-zague desenhado no ar!'
+        hint: '3ª letra de PAZ: o zigue-zague desenhado no ar!'
+      },
+      // Soletrando AMOR (A - M - O - R)
+      {
+        id: 'q_8_6',
+        targetLetter: 'A',
+        prompt: 'Qual mão combina com esta letra?',
+        wordContext: { word: 'AMOR', letterIndex: 0 },
+        options: [
+          { id: 'opt_1', signImagePath: './assets/signs/A.png', isCorrect: true },
+          { id: 'opt_2', signImagePath: './assets/signs/O.png', isCorrect: false },
+          { id: 'opt_3', signImagePath: './assets/signs/S.png', isCorrect: false }
+        ],
+        hint: '1ª letra de AMOR: punho fechado e polegar aberto ao lado!'
+      },
+      {
+        id: 'q_8_7',
+        targetLetter: 'M',
+        prompt: 'Qual mão combina com esta letra?',
+        wordContext: { word: 'AMOR', letterIndex: 1 },
+        options: [
+          { id: 'opt_1', signImagePath: './assets/signs/N.png', isCorrect: false },
+          { id: 'opt_2', signImagePath: './assets/signs/M.png', isCorrect: true },
+          { id: 'opt_3', signImagePath: './assets/signs/W.png', isCorrect: false }
+        ],
+        hint: '2ª letra de AMOR: três dedos apontados para baixo!'
+      },
+      {
+        id: 'q_8_8',
+        targetLetter: 'O',
+        prompt: 'Qual mão combina com esta letra?',
+        wordContext: { word: 'AMOR', letterIndex: 2 },
+        options: [
+          { id: 'opt_1', signImagePath: './assets/signs/C.png', isCorrect: false },
+          { id: 'opt_2', signImagePath: './assets/signs/E.png', isCorrect: false },
+          { id: 'opt_3', signImagePath: './assets/signs/O.png', isCorrect: true }
+        ],
+        hint: '3ª letra de AMOR: todos os dedos se curvam formando um círculo!'
+      },
+      {
+        id: 'q_8_9',
+        targetLetter: 'R',
+        prompt: 'Qual mão combina com esta letra?',
+        wordContext: { word: 'AMOR', letterIndex: 3 },
+        options: [
+          { id: 'opt_1', signImagePath: './assets/signs/R.png', isCorrect: true },
+          { id: 'opt_2', signImagePath: './assets/signs/U.png', isCorrect: false },
+          { id: 'opt_3', signImagePath: './assets/signs/V.png', isCorrect: false }
+        ],
+        hint: '4ª letra de AMOR: indicador e médio cruzados para fechar AMOR!'
+      },
+      // Soletrando BOM (B - O - M)
+      {
+        id: 'q_8_10',
+        targetLetter: 'B',
+        prompt: 'Qual mão combina com esta letra?',
+        wordContext: { word: 'BOM', letterIndex: 0 },
+        options: [
+          { id: 'opt_1', signImagePath: './assets/signs/F.png', isCorrect: false },
+          { id: 'opt_2', signImagePath: './assets/signs/B.png', isCorrect: true },
+          { id: 'opt_3', signImagePath: './assets/signs/D.png', isCorrect: false }
+        ],
+        hint: '1ª letra de BOM: quatro dedos esticados juntos e polegar na palma!'
+      },
+      {
+        id: 'q_8_11',
+        targetLetter: 'O',
+        prompt: 'Qual mão combina com esta letra?',
+        wordContext: { word: 'BOM', letterIndex: 1 },
+        options: [
+          { id: 'opt_1', signImagePath: './assets/signs/O.png', isCorrect: true },
+          { id: 'opt_2', signImagePath: './assets/signs/A.png', isCorrect: false },
+          { id: 'opt_3', signImagePath: './assets/signs/C.png', isCorrect: false }
+        ],
+        hint: '2ª letra de BOM: formato arredondado da letra O!'
+      },
+      {
+        id: 'q_8_12',
+        targetLetter: 'M',
+        prompt: 'Qual mão combina com esta letra?',
+        wordContext: { word: 'BOM', letterIndex: 2 },
+        options: [
+          { id: 'opt_1', signImagePath: './assets/signs/U.png', isCorrect: false },
+          { id: 'opt_2', signImagePath: './assets/signs/N.png', isCorrect: false },
+          { id: 'opt_3', signImagePath: './assets/signs/M.png', isCorrect: true }
+        ],
+        hint: '3ª letra de BOM: três dedos para baixo para completar todas as palavras!'
       }
     ]
   },

@@ -26,8 +26,10 @@ export const ProfileModal: React.FC<ProfileModalProps> = ({
 }) => {
   if (!isOpen) return null;
 
+  // Identifica se o usuário está navegando sem conta ('guest_session') para exibir o convite de cadastro
   const isGuest = !currentUser || currentUser.id === 'guest_session';
 
+  // Matemática da barra de progresso do nível atual: cada nível compreende uma faixa de 50 XP
   const currentLevelMinXp = (stats.level - 1) * 50;
   const nextLevelXp = stats.level * 50;
   const xpInCurrentLevel = Math.max(0, stats.xp - currentLevelMinXp);

@@ -26,6 +26,8 @@ export const AchievementsScreen: React.FC<AchievementsScreenProps> = ({
   memoryGameWins = 0,
   onUnlockSticker
 }) => {
+  // Catálogo das 6 figurinhas colecionáveis do Baú Mágico (classe 'Figurinha' no Diagrama de Classes UML):
+  // cada figurinha exige um mínimo de estrelas acumuladas (requiredStars) e guarda seu ID em unlockedStickers no Firestore.
   const stickersCollection = [
     { id: 'lumi-wave', name: 'Lumi Acenando', emoji: '👋✨', requiredStars: 0 },
     { id: 'lumi-star', name: 'Estrela Dourada', emoji: '⭐🎈', requiredStars: 10 },
@@ -35,6 +37,7 @@ export const AchievementsScreen: React.FC<AchievementsScreenProps> = ({
     { id: 'lumi-astronaut', name: 'Lumi Espacial', emoji: '🚀🪐', requiredStars: 100 }
   ];
 
+  // Ao clicar em uma figurinha liberável, toca efeito sonoro, dispara confetes e aciona desbloquearFigurinha() em App.tsx
   const handleUnlockStickerClick = (sticker: typeof stickersCollection[0]) => {
     if (stats.stars >= sticker.requiredStars && !unlockedStickers.includes(sticker.id)) {
       playSound.star(stats.soundEnabled);
