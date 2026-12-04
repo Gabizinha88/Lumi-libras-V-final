@@ -257,7 +257,7 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
                 </div>
                 <div>
                   <h3 className="text-base font-extrabold text-slate-800 dark:text-white font-outfit">
-                    Baseado em Evidências
+                    Fontes Confiáveis
                   </h3>
                   <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
                     Sinais baseados em materiais de universidades brasileiras (UFSM e UFV), com
