@@ -25,11 +25,11 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
       {/* 1. SITE HEADER                                           */}
       {/* ======================================================== */}
       <header className="w-full border-b border-slate-200/80 dark:border-slate-800 bg-white/95 dark:bg-[#0E172E]/95 backdrop-blur-md sticky top-0 z-40 transition-colors">
-        <div className="max-w-7xl mx-auto px-3 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
+        <div className="max-w-7xl mx-auto px-2 min-[360px]:px-3 sm:px-8 h-16 sm:h-20 flex items-center justify-between gap-1.5 sm:gap-4">
           {/* Brand Logo */}
-          <div className="flex items-center gap-2 sm:gap-3 group focus:outline-none rounded-xl p-1 select-none shrink-0">
+          <div className="flex items-center gap-1 min-[360px]:gap-1.5 sm:gap-3 group focus:outline-none rounded-xl p-0 sm:p-1 select-none min-w-0 sm:shrink-0">
             {/* Playful waving hand badge */}
-            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl flex items-center justify-center transform group-hover:scale-105 transition-transform overflow-hidden shadow-2xs">
+            <div className="w-6 h-6 min-[390px]:w-8 min-[390px]:h-8 sm:w-10 sm:h-10 shrink-0 rounded-xl sm:rounded-2xl flex items-center justify-center transform group-hover:scale-105 transition-transform overflow-hidden shadow-2xs">
               <img
                 src="./assets/logo_stitch.png"
                 onError={(e) => {
@@ -40,17 +40,17 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
                 className="w-full h-full object-contain"
               />
             </div>
-            <span className="text-xl sm:text-3xl font-black tracking-tight text-[#2952E3] dark:text-sky-400 font-outfit">
+            <span className="text-sm min-[390px]:text-lg sm:text-3xl font-black tracking-tight text-[#2952E3] dark:text-sky-400 font-outfit truncate sm:overflow-visible">
               lumi<span className="text-[#FFC800]">libras</span>
             </span>
           </div>
 
           {/* Right Header Actions */}
-          <div className="flex items-center gap-1.5 sm:gap-4 shrink-0">
+          <div className="flex items-center gap-1 sm:gap-4 shrink-0">
             {/* Accessibility Button on Top Header */}
             <button
               onClick={onOpenAccessibility}
-              className="flex items-center gap-1.5 py-1.5 px-2.5 sm:py-2 sm:px-3 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:text-[#2952E3] dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-xs font-bold cursor-pointer"
+              className="flex items-center gap-1.5 py-1.5 px-1.5 min-[360px]:px-2 sm:py-2 sm:px-3 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:text-[#2952E3] dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors text-xs font-bold shrink-0 cursor-pointer"
               title="Opções de Acessibilidade (Alto contraste, fontes, libras)"
               aria-label="Abrir Acessibilidade"
             >
@@ -59,10 +59,10 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
             </button>
 
             {/* Header Auth Buttons */}
-            <div className="flex items-center gap-1.5 sm:gap-3">
+            <div className="flex items-center gap-1 sm:gap-3">
               <button
                 onClick={onOpenLogin}
-                className="py-1.5 px-2.5 sm:py-2.5 sm:px-4 rounded-xl text-xs sm:text-sm font-extrabold text-slate-700 dark:text-slate-200 hover:text-[#2952E3] dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors uppercase tracking-wider cursor-pointer"
+                className="py-1.5 px-2 sm:py-2.5 sm:px-4 rounded-xl text-[11px] sm:text-sm font-extrabold text-slate-700 dark:text-slate-200 hover:text-[#2952E3] dark:hover:text-sky-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors uppercase tracking-normal sm:tracking-wider whitespace-nowrap cursor-pointer"
                 type="button"
               >
                 Entrar
@@ -70,7 +70,7 @@ export const LandingScreen: React.FC<LandingScreenProps> = ({
 
               <button
                 onClick={onOpenRegister}
-                className="btn-3d py-1.5 px-3 sm:py-2.5 sm:px-5 rounded-xl border-2 border-[#2952E3]/30 text-[#2952E3] dark:text-sky-300 hover:bg-[#2952E3] hover:text-white transition-all text-xs sm:text-sm font-black uppercase tracking-wider shadow-xs hover:shadow-md cursor-pointer"
+                className="btn-3d py-1.5 px-2 sm:py-2.5 sm:px-5 rounded-xl border-2 border-[#2952E3]/30 text-[#2952E3] dark:text-sky-300 hover:bg-[#2952E3] hover:text-white transition-all text-[11px] sm:text-sm font-black uppercase tracking-normal sm:tracking-wider whitespace-nowrap shadow-xs hover:shadow-md cursor-pointer"
                 type="button"
               >
                 Cadastrar-se
